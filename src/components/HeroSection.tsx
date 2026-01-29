@@ -11,7 +11,7 @@ const HeroSection = () => {
   const typingTexts = [
     'Modern Websites',
     'Web Applications', 
-    'SEO-Friendly Sites',
+    'SEO-Ready Sites',
     'Custom Solutions'
   ];
 

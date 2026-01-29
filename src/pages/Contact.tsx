@@ -86,13 +86,13 @@ const Contact = () => {
       <Navbar />
       
       {/* Hero Section */}
-      <section className="pt-20 pb-16 px-4 sm:px-6 lg:px-8">
+      <section className="pt-32 pb-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto text-center">
           <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 animate-slide-up">
             Get In <span className="text-gradient">Touch</span>
           </h1>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto animate-slide-up">
-            Ready to start your next project? We'd love to hear from you. Send us a message and we'll respond as soon as possible.
+            Ready to start your next project? I'd love to hear from you. Send me a message and I'll respond ASAP.
           </p>
         </div>
       </section>
@@ -104,7 +104,7 @@ const Contact = () => {
             {/* Contact Form */}
             <div className="animate-slide-in-left">
               <div className="glass-card glass-card-hover p-8">
-                <h2 className="text-2xl font-bold text-white mb-6">Send Us A Message</h2>
+                <h2 className="text-2xl font-bold text-white mb-6">Send Me A Message</h2>
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
@@ -165,7 +165,7 @@ const Contact = () => {
                       required
                       rows={6}
                       className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-neon-cyan focus:border-transparent transition-all duration-300 resize-none"
-                      placeholder="Tell us about your project..."
+                      placeholder="Tell me about your project..."
                     />
                   </div>
                   <button
@@ -201,7 +201,7 @@ const Contact = () => {
                 </div>
 
                 <div>
-                  <h3 className="text-xl font-bold text-white mb-4">Our Services</h3>
+                  <h3 className="text-xl font-bold text-white mb-4">My Services</h3>
                   <div className="glass-card glass-card-hover p-6">
                     <div className="grid grid-cols-1 gap-3">
                       {services.map((service, index) => (
@@ -215,7 +215,7 @@ const Contact = () => {
                 </div>
 
                 <div>
-                  <h3 className="text-xl font-bold text-white mb-4">Why Choose Us?</h3>
+                  <h3 className="text-xl font-bold text-white mb-4">Why Choose Me?</h3>
                   <div className="glass-card glass-card-hover p-6">
                     <ul className="space-y-3 text-gray-300">
                       <li className="flex items-center">
@@ -260,15 +260,15 @@ const Contact = () => {
               },
               {
                 question: "Do you provide ongoing support?",
-                answer: "Yes, we offer various support packages including maintenance, updates, and technical assistance."
+                answer: "Yes, I offer various support packages including maintenance, updates, and technical assistance."
               },
               {
                 question: "What is your development process?",
-                answer: "We follow an agile approach: discovery, design, development, testing, and deployment with regular client updates."
+                answer: "I follow an agile approach: discovery, design, development, testing, and deployment with regular client updates."
               },
               {
                 question: "Do you work with small businesses?",
-                answer: "Absolutely! We work with businesses of all sizes, from startups to enterprise-level companies."
+                answer: "Absolutely! I work with businesses of all sizes, from startups to enterprise-level companies."
               }
             ].map((faq, index) => (
               <div key={index} className="glass-card glass-card-hover p-6 animate-slide-up" style={{ animationDelay: `${index * 0.1}s` }}>
