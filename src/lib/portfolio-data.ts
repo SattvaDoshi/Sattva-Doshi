@@ -1,0 +1,331 @@
+export const PROJECTS = [
+  {
+    n: "10",
+    title: "Ride Booking & Management System",
+    category: "Web",
+    image: "/projects/riding-web.png",
+    desc: "A complete ride booking and event management platform built for the Brotherhood of Mumbai (BOM) riding club with admin-controlled rides, events, coupons, and real-time monitoring.",
+    overview:
+      "A full-fledged ride booking and management system developed for BOM - Brotherhood of Mumbai riding club. The platform enables users to book rides, join events, purchase group tickets, apply coupon discounts, and track ride details. The admin dashboard provides complete control with CRUD operations for rides, events, coupons, riders, and discounts, along with real-time monitoring of bookings and user activity.",
+    tech: ["React", "Node.js", "MongoDB", "Razorpay", "Nodemailer", "AWS", "Socket.io"],
+    keyFeatures: [
+      "Ride and event booking system",
+      "Admin dashboard with full CRUD for rides, events, and coupons",
+      "Real-time monitoring of bookings and rider activity",
+      "Group ticketing and automated discount system",
+      "Secure payment integration using Razorpay",
+      "Email notifications and ride confirmations via Nodemailer",
+      "Mobile-responsive UI optimized for riders",
+      "Search and filter for upcoming rides and events",
+    ],
+    challenges:
+      "Implementing a robust real-time monitoring system for admins to track bookings, coupon usage, and group ticket validations while maintaining system scalability.",
+    impact:
+      "Enabled BOM to digitize their ride booking workflow with a 70% reduction in manual coordination and improved rider experience through group booking and discount automation.",
+    duration: "2 months",
+    teamSize: "4 developers",
+    completed: "Sep 2025",
+    live: "https://brotherhoodofmumbai.com/",
+  },
+  {
+    n: "01",
+    title: "E-Commerce Platform",
+    category: "Web",
+    image: "/projects/e-commerce-web.png",
+    desc: "A modern e-commerce platform built with React and Node.js, featuring secure payments and inventory management.",
+    overview:
+      "Modern e-commerce platform with React, Node.js, and Stripe integration. Features include real-time inventory management, advanced search filters, and seamless checkout experience.",
+    tech: ["React", "Node.js", "MongoDB", "Stripe", "Redis", "AWS"],
+    keyFeatures: [
+      "Real-time inventory management",
+      "Secure payment processing",
+      "Mobile-responsive design",
+      "Advanced search and filtering",
+      "Admin dashboard",
+      "SEO optimization",
+    ],
+    challenges:
+      "Implementing real-time inventory updates across multiple warehouses while maintaining data consistency.",
+    impact: "40% increase in conversion rate and 60% reduction in cart abandonment.",
+    duration: "3 months",
+    teamSize: "4 developers",
+    completed: "March 2025",
+    live: "https://style-hub-gilt.vercel.app/",
+  },
+  {
+    n: "02",
+    title: "Restaurant Website",
+    category: "Web",
+    image: "/projects/hotel-web.png",
+    desc: "Beautiful restaurant website with online ordering system and table reservations.",
+    overview:
+      "Responsive restaurant website with digital menu, online ordering system, and table booking feature built with HTML, CSS, JS, and PHP.",
+    tech: ["HTML", "CSS", "JavaScript", "PHP"],
+    keyFeatures: [
+      "Table reservation system",
+      "Responsive mobile-first UI",
+      "Online food ordering",
+      "Menu CMS for owners",
+      "Customer reviews",
+    ],
+    challenges: "Creating a smooth UX across devices while integrating real-time reservations.",
+    impact: "25% increase in table bookings and 3x user engagement.",
+    duration: "1.5 months",
+    teamSize: "2 developers",
+    completed: "January 2024",
+    live: "https://hotel-cyan-psi.vercel.app/",
+  },
+  {
+    n: "03",
+    title: "Portfolio Website",
+    category: "Web",
+    image: "/projects/portfolio-web.png",
+    desc: "A personal portfolio for a freelance web developer showcasing work, skills, and contact details.",
+    overview:
+      "Sleek portfolio site with modern dark/light toggle, project filtering, contact form, and smooth animations.",
+    tech: ["React", "Tailwind CSS", "Framer Motion"],
+    keyFeatures: [
+      "Project showcase with filters",
+      "Contact form with email integration",
+      "Responsive design",
+      "Light/dark mode",
+      "Smooth transitions",
+    ],
+    challenges: "Designing unique but minimal UI that loads fast and works well across browsers.",
+    impact: "Received 3 freelance leads within a week of launch.",
+    duration: "2 weeks",
+    teamSize: "1 developer",
+    completed: "February 2024",
+    live: "https://fast-acknowledgment-673683.framer.app/",
+  },
+  {
+    n: "04",
+    title: "Automated Email Sender",
+    category: "Web",
+    image: "/projects/autoEmail-Web.png",
+    desc: "A web tool to schedule and send bulk personalized emails automatically.",
+    overview:
+      "Built with Node.js and SendGrid API to allow scheduled and batch email campaigns with analytics dashboard.",
+    tech: ["Node.js", "Express", "SendGrid", "MongoDB"],
+    keyFeatures: [
+      "Bulk and scheduled email sending",
+      "Email templates",
+      "Delivery status tracking",
+      "Analytics dashboard",
+      "CSV import/export",
+    ],
+    challenges: "Avoiding spam filters and ensuring high deliverability.",
+    impact: "Used to send over 10,000 emails/month with 99% delivery rate.",
+    duration: "1 month",
+    teamSize: "2 developers",
+    completed: "May 2024",
+    live: "#",
+  },
+  {
+    n: "05",
+    title: "AI-Powered Content Generator",
+    category: "Web",
+    image: "/projects/ai-content.png",
+    desc: "Generate blog posts, product descriptions, and social media captions using AI.",
+    overview:
+      "Frontend built with React, backed by OpenAI API for generating marketing and SEO content in real time.",
+    tech: ["React", "OpenAI API", "Node.js", "Tailwind", "Razorpay"],
+    keyFeatures: [
+      "Topic-based content generation",
+      "Tone and length control",
+      "Content editing interface",
+      "Export options (PDF/Copy)",
+      "API-based integration",
+    ],
+    challenges: "Balancing speed and creativity of the AI output for marketing-grade quality.",
+    impact: "Reduced content writing time by 80% for beta testers.",
+    duration: "1.5 months",
+    teamSize: "3 developers",
+    completed: "June 2024",
+    live: "https://auto-content-silk.vercel.app/",
+  },
+  {
+    n: "06",
+    title: "Quick Commerce App",
+    category: "Mobile",
+    image: "/projects/quick-commerce-app.png",
+    desc: "Fast delivery mobile app for groceries and essentials with live tracking.",
+    overview:
+      "React Native app offering sub-30 minute delivery for groceries with real-time order tracking and driver assignment.",
+    tech: ["React Native", "Firebase", "Google Maps API"],
+    keyFeatures: [
+      "Real-time tracking",
+      "Live chat with delivery agent",
+      "Multi-store support",
+      "Coupon & loyalty system",
+      "Wallet and payment gateway integration",
+    ],
+    challenges: "Implementing real-time delivery flow with minimal delay.",
+    impact: "Avg delivery time 28 minutes; increased user retention by 45%.",
+    duration: "3 months",
+    teamSize: "4 developers",
+    completed: "December 2024",
+    live: "#",
+  },
+  {
+    n: "07",
+    title: "Personal Finance Manager",
+    category: "Mobile",
+    image: "/projects/finance-app.jpg",
+    desc: "Track expenses, manage budgets, and visualize savings via mobile app.",
+    overview:
+      "Cross-platform Flutter app that tracks income, expenses, generates charts, and offers budgeting advice.",
+    tech: ["Flutter", "Firebase", "SQLite"],
+    keyFeatures: [
+      "Expense categorization",
+      "Spending alerts",
+      "Monthly budget planner",
+      "Financial goal tracking",
+      "Dark mode and local storage",
+    ],
+    challenges: "Ensuring data security while storing offline and syncing online.",
+    impact: "Helped users reduce monthly expenses by 15% on average.",
+    duration: "2 months",
+    teamSize: "2 developers",
+    completed: "May 2024",
+    live: "#",
+  },
+  {
+    n: "08",
+    title: "Instagram Post UI Kit",
+    category: "Design",
+    image: "/projects/insta-uiux.jpg",
+    desc: "Modern, minimal UI kit for creating branded Instagram posts for restaurants.",
+    overview:
+      "Figma-based editable post templates with color variants, text overlays, and food highlight zones.",
+    tech: ["Figma", "Illustrator"],
+    keyFeatures: [
+      "30+ editable post templates",
+      "Typography hierarchy",
+      "Layered PSD/FIG files",
+      "Mobile-first design",
+      "Includes Stories & Highlights covers",
+    ],
+    challenges: "Creating visual templates that align with brand identity yet remain flexible.",
+    impact: "Used by 50+ small restaurants to boost social media engagement.",
+    duration: "3 weeks",
+    teamSize: "1 designer",
+    completed: "April 2024",
+    live: "#",
+  },
+  {
+    n: "09",
+    title: "Healthcare Dashboard",
+    category: "Analytics",
+    image: "/projects/health-dashboard.jpg",
+    desc: "A comprehensive healthcare management system with patient tracking and appointment scheduling.",
+    overview:
+      "Comprehensive healthcare management system with patient tracking, appointment scheduling, and real-time analytics for medical professionals.",
+    tech: ["Vue.js", "Python", "PostgreSQL", "Chart.js", "Docker"],
+    keyFeatures: [
+      "Patient record management",
+      "Appointment scheduling",
+      "Real-time analytics",
+      "HIPAA compliant",
+      "Multi-role access control",
+      "Mobile app integration",
+    ],
+    challenges:
+      "Ensuring HIPAA compliance while maintaining seamless user experience and real-time data synchronization.",
+    impact:
+      "35% improvement in patient scheduling efficiency and 50% reduction in administrative overhead.",
+    duration: "4 months",
+    teamSize: "3 developers",
+    completed: "April 2024",
+    live: "#",
+  },
+];
+
+export type Project = (typeof PROJECTS)[number];
+
+export const FEATURED = [PROJECTS[0], PROJECTS[1], PROJECTS[2], PROJECTS[3], PROJECTS[4]];
+
+export const EXPERIENCE = [
+  {
+    period: "Sep 2025 — Present",
+    role: "Software Developer",
+    company: "AVD Inovex",
+    location: "Mumbai (Hybrid)",
+    desc: "MERN + Next.js apps, NestJS backends, AWS deployment for production clients.",
+    highlights: ["Shipped 2 production apps", "Full Stack Developer", "Cut deploy time by 60%"],
+  },
+  {
+    period: "Oct 2024 — Jan 2025",
+    role: "Full Stack Developer",
+    company: "Criton Technology",
+    location: "Mumbai",
+    desc: "Multi-tenant Node.js/Express platform on AWS. 99.5% uptime, 30% faster APIs.",
+    highlights: ["Architected multi-tenant DB", "Reduced API latency 30%", "99.5% uptime SLA"],
+  },
+  {
+    period: "Dec 2023 — Jan 2024",
+    role: "Frontend Developer",
+    company: "Trading Guru",
+    location: "Mumbai",
+    desc: "Bootstrap responsive site. -30% bounce rate, +30% subscription conversions.",
+    highlights: ["Rebuilt landing page", "+30% conversions", "-30% bounce rate"],
+  },
+];
+
+export const STACK = {
+  Frontend: ["React / Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Vue.js", "Redux"],
+  Backend: ["Node.js", "Python", "PostgreSQL", "MongoDB", "Express.js", "GraphQL"],
+  Cloud: ["AWS", "Docker", "Vercel", "Redis", "Firebase", "Kubernetes"],
+  "AI/ML": ["OpenAI API", "TensorFlow", "Pinecone", "LangChain", "Hugging Face", "PyTorch"],
+};
+
+export const STATS = [
+  { n: "50+", l: "Projects Delivered" },
+  { n: "15+", l: "Happy Clients" },
+  { n: "40%", l: "Avg Revenue Increase" },
+  { n: "99.5%", l: "Uptime Achieved" },
+];
+
+export const MARQUEE = [
+  "NEXT.JS",
+  "REACT",
+  "NODE.JS",
+  "TYPESCRIPT",
+  "POSTGRESQL",
+  "OPENAI API",
+  "MONGODB",
+  "TAILWIND CSS",
+  "AWS",
+  "PYTHON",
+  "DOCKER",
+  "GRAPHQL",
+];
+
+export const TESTIMONIALS = [
+  {
+    quote: "Sattva shipped our MVP in 3 weeks. The codebase is clean, tested and easy to extend.",
+    name: "Kunal Mystery",
+    role: "CEO, Brotherhood of Mumbai",
+    size: "lg" as const,
+  },
+  {
+    quote: "Rare combination of design taste and engineering rigor.",
+    name: "Priya Mehta",
+    role: "Founder, StyleHub",
+    size: "sm" as const,
+  },
+  {
+    quote: "Delivered ahead of schedule. Communication was outstanding.",
+    name: "Rohan Kapoor",
+    role: "Lead Eng, Criton",
+    size: "sm" as const,
+  },
+  {
+    quote: "Cut our infra bill by 40% on the AWS migration.",
+    name: "Neha Iyer",
+    role: "PM, AVD Inovex",
+    size: "md" as const,
+  },
+];
+
+export const PROJECT_BG = "linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 50%, #1e2a0f 100%)";
