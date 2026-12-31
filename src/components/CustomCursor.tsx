@@ -7,17 +7,23 @@ export default function CustomCursor() {
   const sx = useSpring(x, { damping: 28, stiffness: 280, mass: 0.4 });
   const sy = useSpring(y, { damping: 28, stiffness: 280, mass: 0.4 });
   const [hover, setHover] = useState(false);
+  const [isFinePointer, setIsFinePointer] = useState(false);
 
   useEffect(() => {
+    const fine = window.matchMedia("(pointer: fine)").matches;
+    setIsFinePointer(fine);
+    if (!fine) return;
     const move = (e: MouseEvent) => {
       x.set(e.clientX);
       y.set(e.clientY);
       const t = e.target as HTMLElement | null;
       setHover(!!t?.closest("a, button, [data-cursor='hover']"));
     };
-    window.addEventListener("mousemove", move);
+    window.addEventListener("mousemove", move, { passive: true });
     return () => window.removeEventListener("mousemove", move);
   }, [x, y]);
+
+  if (!isFinePointer) return null;
 
   return (
     <>

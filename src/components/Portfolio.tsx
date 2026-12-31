@@ -11,7 +11,7 @@ import {
 } from "framer-motion";
 import { Github, Instagram, Linkedin, Twitter } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import heroPortrait from "@/assets/photo.png";
+import heroPortrait from "@/assets/photo.webp";
 import {
   FEATURED,
   EXPERIENCE,
@@ -29,17 +29,21 @@ function useCursor() {
   const sx = useSpring(x, { damping: 28, stiffness: 280, mass: 0.4 });
   const sy = useSpring(y, { damping: 28, stiffness: 280, mass: 0.4 });
   const [hoverText, setHoverText] = useState(false);
+  const [isFinePointer, setIsFinePointer] = useState(false);
   useEffect(() => {
+    const fine = window.matchMedia("(pointer: fine)").matches;
+    setIsFinePointer(fine);
+    if (!fine) return;
     const move = (e: MouseEvent) => {
       x.set(e.clientX);
       y.set(e.clientY);
       const t = e.target as HTMLElement | null;
       setHoverText(!!t?.closest("h1, h2, h3, h4, h5, h6, a, button, [data-cursor='hover']"));
     };
-    window.addEventListener("mousemove", move);
+    window.addEventListener("mousemove", move, { passive: true });
     return () => window.removeEventListener("mousemove", move);
   }, [x, y]);
-  return { sx, sy, hoverText };
+  return { sx, sy, hoverText, isFinePointer };
 }
 
 function Reveal({
@@ -52,13 +56,13 @@ function Reveal({
   className?: string;
 }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const inView = useInView(ref, { once: true, margin: "-30px" });
   return (
     <motion.div
       ref={ref}
-      initial={{ y: 40, opacity: 0 }}
+      initial={{ y: 24, opacity: 0 }}
       animate={inView ? { y: 0, opacity: 1 } : {}}
-      transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}
@@ -186,7 +190,7 @@ function TimelineItem({ e }: { e: (typeof EXPERIENCE)[number] }) {
 
 // ───────────────────────────────────────────── COMPONENT
 export default function Portfolio() {
-  const { sx, sy, hoverText } = useCursor();
+  const { sx, sy, hoverText, isFinePointer } = useCursor();
   const [hoverBtn, setHoverBtn] = useState(false);
   const hover = hoverBtn || hoverText;
   const setHover = setHoverBtn;
@@ -198,13 +202,13 @@ export default function Portfolio() {
   // Preloader counter
   useEffect(() => {
     const start = performance.now();
-    const dur = 1600;
+    const dur = 700;
     let raf: number;
     const tick = (t: number) => {
       const p = Math.min((t - start) / dur, 1);
       setCount(Math.round(p * 100));
       if (p < 1) raf = requestAnimationFrame(tick);
-      else setTimeout(() => setLoading(false), 300);
+      else setTimeout(() => setLoading(false), 150);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
@@ -212,7 +216,7 @@ export default function Portfolio() {
 
   useEffect(() => {
     const onScroll = () => setNavSolid(window.scrollY > window.innerHeight * 0.7);
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
@@ -247,7 +251,8 @@ export default function Portfolio() {
       {/* Fonts + global CSS */}
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&display=swap');
-        .ochi-root, .ochi-root * { font-family: 'DM Sans', sans-serif; cursor: none; }
+        .ochi-root, .ochi-root * { font-family: 'DM Sans', sans-serif; }
+        @media (pointer: fine) { .ochi-root, .ochi-root * { cursor: none; } }
         .ochi-root { font-weight: 300; }
         html { scroll-behavior: smooth; }
         body { background: #0F0F0F; }
@@ -255,35 +260,37 @@ export default function Portfolio() {
         .pad { padding-left: 5vw; padding-right: 5vw; }
         .hr { height: 1px; background: #2A2A2A; width: 100%; }
         .pill { display:inline-flex; align-items:center; gap:8px; border:1px solid #CDEA68; color:#CDEA68; padding:4px 12px; border-radius:9999px; font-size:11px; letter-spacing:0.15em; text-transform:uppercase; }
-        .marquee-track { display:flex; gap:60px; animation: marquee 28s linear infinite; white-space:nowrap; }
+        .marquee-track { display:flex; gap:60px; animation: marquee 20s linear infinite; white-space:nowrap; will-change: transform; }
         .marquee:hover .marquee-track { animation-play-state: paused; }
         @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-        .grain { position:absolute; inset:0; pointer-events:none; opacity:0.06; background-image: radial-gradient(rgba(255,255,255,0.6) 1px, transparent 1px); background-size: 3px 3px; animation: spin 120s linear infinite; }
-        @keyframes spin { to { transform: rotate(360deg); } }
+        .grain { position:absolute; inset:0; pointer-events:none; opacity:0.06; background-image: radial-gradient(rgba(255,255,255,0.6) 1px, transparent 1px); background-size: 3px 3px; }
         @keyframes spinSlow { to { transform: rotate(360deg); } }
         .rotate-text { animation: spinSlow 18s linear infinite; }
       `}</style>
 
-      {/* Custom cursor — dot */}
-      <motion.div
-        style={{ translateX: sx, translateY: sy, mixBlendMode: "difference" }}
-        animate={{ width: hover ? 40 : 8, height: hover ? 40 : 8, backgroundColor: "#FFFFFF" }}
-        transition={{ type: "spring", stiffness: 400, damping: 28 }}
-        className="pointer-events-none fixed left-0 top-0 z-[300] -translate-x-1/2 -translate-y-1/2 rounded-full"
-      />
-      {/* Custom cursor — ring */}
-      <motion.div
-        style={{ translateX: sx, translateY: sy, mixBlendMode: "difference" }}
-        animate={{
-          width: 36,
-          height: 36,
-          borderColor: "#FFFFFF",
-          opacity: hover ? 0 : 0.7,
-          scale: hover ? 0.4 : 1,
-        }}
-        transition={{ type: "spring", stiffness: 180, damping: 20, mass: 0.6 }}
-        className="pointer-events-none fixed left-0 top-0 z-[300] -translate-x-1/2 -translate-y-1/2 rounded-full border"
-      />
+      {/* Custom cursor — desktop fine pointer only */}
+      {isFinePointer && (
+        <>
+          <motion.div
+            style={{ translateX: sx, translateY: sy, mixBlendMode: "difference" }}
+            animate={{ width: hover ? 40 : 8, height: hover ? 40 : 8, backgroundColor: "#FFFFFF" }}
+            transition={{ type: "spring", stiffness: 400, damping: 28 }}
+            className="pointer-events-none fixed left-0 top-0 z-[300] -translate-x-1/2 -translate-y-1/2 rounded-full"
+          />
+          <motion.div
+            style={{ translateX: sx, translateY: sy, mixBlendMode: "difference" }}
+            animate={{
+              width: 36,
+              height: 36,
+              borderColor: "#FFFFFF",
+              opacity: hover ? 0 : 0.7,
+              scale: hover ? 0.4 : 1,
+            }}
+            transition={{ type: "spring", stiffness: 180, damping: 20, mass: 0.6 }}
+            className="pointer-events-none fixed left-0 top-0 z-[300] -translate-x-1/2 -translate-y-1/2 rounded-full border"
+          />
+        </>
+      )}
 
       {/* Scroll progress */}
       <motion.div
@@ -297,7 +304,7 @@ export default function Portfolio() {
           <motion.div
             initial={{ y: 0 }}
             exit={{ y: "-100%" }}
-            transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
             className="fixed inset-0 z-[200] flex items-center justify-center bg-black md:items-end md:justify-end md:p-[5vw]"
           >
             <div className="text-[40vw] font-bold leading-none tracking-tighter md:text-[20vw]">{count}</div>
@@ -403,6 +410,9 @@ export default function Portfolio() {
                 alt="Sattva Doshi — full stack developer portrait"
                 width={896}
                 height={1216}
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
                 className="h-auto w-full grayscale-[0.2]"
               />
               {/* Curtain reveal */}
@@ -553,6 +563,7 @@ export default function Portfolio() {
                   src={p.image}
                   alt={p.title}
                   loading="lazy"
+                  decoding="async"
                   className="absolute inset-0 h-full w-full object-cover opacity-70 transition-all duration-600 transform rounded-xl filter brightness-90 saturate-90 group-hover:scale-105 group-hover:opacity-100 group-hover:brightness-110 group-hover:saturate-125"
                 />
                 <div className="absolute inset-0 flex select-none items-center justify-center">
@@ -636,6 +647,7 @@ export default function Portfolio() {
                 src={p.image}
                 alt={p.title}
                 loading="lazy"
+                decoding="async"
                 className="absolute inset-0 h-full w-full object-cover opacity-80 rounded-xl"
               />
               <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
