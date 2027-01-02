@@ -10,11 +10,38 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AiAutomationRouteImport } from './routes/ai-automation'
+import { Route as FullStackDevelopmentRouteImport } from './routes/full-stack-development'
+import { Route as MobileAppDevelopmentRouteImport } from './routes/mobile-app-development'
 import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as WebsiteDevelopmentMumbaiRouteImport } from './routes/website-development-mumbai'
+import { Route as BlogIndexRouteImport } from './routes/blog/index'
+import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiAutomationRoute = AiAutomationRouteImport.update({
+  id: '/ai-automation',
+  path: '/ai-automation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FullStackDevelopmentRoute = FullStackDevelopmentRouteImport.update({
+  id: '/full-stack-development',
+  path: '/full-stack-development',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MobileAppDevelopmentRoute = MobileAppDevelopmentRouteImport.update({
+  id: '/mobile-app-development',
+  path: '/mobile-app-development',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProjectsRoute = ProjectsRouteImport.update({
@@ -22,31 +49,103 @@ const ProjectsRoute = ProjectsRouteImport.update({
   path: '/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WebsiteDevelopmentMumbaiRoute =
+  WebsiteDevelopmentMumbaiRouteImport.update({
+    id: '/website-development-mumbai',
+    path: '/website-development-mumbai',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/ai-automation': typeof AiAutomationRoute
+  '/full-stack-development': typeof FullStackDevelopmentRoute
+  '/mobile-app-development': typeof MobileAppDevelopmentRoute
   '/projects': typeof ProjectsRoute
+  '/website-development-mumbai': typeof WebsiteDevelopmentMumbaiRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/blog/': typeof BlogIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/ai-automation': typeof AiAutomationRoute
+  '/full-stack-development': typeof FullStackDevelopmentRoute
+  '/mobile-app-development': typeof MobileAppDevelopmentRoute
   '/projects': typeof ProjectsRoute
+  '/website-development-mumbai': typeof WebsiteDevelopmentMumbaiRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/blog': typeof BlogIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/ai-automation': typeof AiAutomationRoute
+  '/full-stack-development': typeof FullStackDevelopmentRoute
+  '/mobile-app-development': typeof MobileAppDevelopmentRoute
   '/projects': typeof ProjectsRoute
+  '/website-development-mumbai': typeof WebsiteDevelopmentMumbaiRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/blog/': typeof BlogIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/projects'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/ai-automation'
+    | '/full-stack-development'
+    | '/mobile-app-development'
+    | '/projects'
+    | '/website-development-mumbai'
+    | '/blog/$slug'
+    | '/blog/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/projects'
-  id: '__root__' | '/' | '/projects'
+  to:
+    | '/'
+    | '/about'
+    | '/ai-automation'
+    | '/full-stack-development'
+    | '/mobile-app-development'
+    | '/projects'
+    | '/website-development-mumbai'
+    | '/blog/$slug'
+    | '/blog'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/ai-automation'
+    | '/full-stack-development'
+    | '/mobile-app-development'
+    | '/projects'
+    | '/website-development-mumbai'
+    | '/blog/$slug'
+    | '/blog/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  AiAutomationRoute: typeof AiAutomationRoute
+  FullStackDevelopmentRoute: typeof FullStackDevelopmentRoute
+  MobileAppDevelopmentRoute: typeof MobileAppDevelopmentRoute
   ProjectsRoute: typeof ProjectsRoute
+  WebsiteDevelopmentMumbaiRoute: typeof WebsiteDevelopmentMumbaiRoute
+  BlogSlugRoute: typeof BlogSlugRoute
+  BlogIndexRoute: typeof BlogIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,6 +157,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai-automation': {
+      id: '/ai-automation'
+      path: '/ai-automation'
+      fullPath: '/ai-automation'
+      preLoaderRoute: typeof AiAutomationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/full-stack-development': {
+      id: '/full-stack-development'
+      path: '/full-stack-development'
+      fullPath: '/full-stack-development'
+      preLoaderRoute: typeof FullStackDevelopmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mobile-app-development': {
+      id: '/mobile-app-development'
+      path: '/mobile-app-development'
+      fullPath: '/mobile-app-development'
+      preLoaderRoute: typeof MobileAppDevelopmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects': {
       id: '/projects'
       path: '/projects'
@@ -65,12 +192,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/website-development-mumbai': {
+      id: '/website-development-mumbai'
+      path: '/website-development-mumbai'
+      fullPath: '/website-development-mumbai'
+      preLoaderRoute: typeof WebsiteDevelopmentMumbaiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  AiAutomationRoute: AiAutomationRoute,
+  FullStackDevelopmentRoute: FullStackDevelopmentRoute,
+  MobileAppDevelopmentRoute: MobileAppDevelopmentRoute,
   ProjectsRoute: ProjectsRoute,
+  WebsiteDevelopmentMumbaiRoute: WebsiteDevelopmentMumbaiRoute,
+  BlogSlugRoute: BlogSlugRoute,
+  BlogIndexRoute: BlogIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

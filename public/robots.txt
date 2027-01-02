@@ -1,5 +1,5 @@
-# Robots.txt for sattvadoshi.vercel.app
-# Sattva Doshi - Freelance Web Developer Portfolio
+# Robots.txt for https://sattvadoshi.dev
+# Sattva Doshi - Freelance Full-Stack Developer & AI Automation Engineer
 
 User-agent: Googlebot
 Allow: /
@@ -20,4 +20,4 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://sattvadoshi.vercel.app/sitemap.xml
+Sitemap: https://sattvadoshi.dev/sitemap.xml

@@ -30,6 +30,8 @@ import {
 import type { IconType } from "react-icons";
 import { PROJECTS, STACK, PROJECT_BG, type Project } from "@/lib/portfolio-data";
 import CustomCursor from "@/components/CustomCursor";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, buildSeoHead } from "@/lib/seo";
 
 type AnyIcon = IconType | LucideIcon;
 const STACK_ICONS: Record<string, AnyIcon> = {
@@ -62,18 +64,13 @@ void SiNextdotjs;
 
 export const Route = createFileRoute("/projects")({
   component: ProjectsPage,
-  head: () => ({
-    meta: [
-      { title: "Projects — Sattva Doshi" },
-      {
-        name: "description",
-        content:
-          "Selected projects by Sattva Doshi: web apps, mobile apps, design systems and dashboards.",
-      },
-      { property: "og:title", content: "Projects — Sattva Doshi" },
-      { property: "og:description", content: "Selected projects by Sattva Doshi." },
-    ],
-  }),
+  head: () =>
+    buildSeoHead({
+      title: "Projects | Web, Mobile, SaaS & AI Portfolio — Sattva Doshi",
+      description:
+        "Selected web applications, MERN Stack platforms, mobile apps, and AI tools built by Sattva Doshi, Full-Stack Developer in Mumbai.",
+      path: "/projects",
+    }),
 });
 
 const FILTERS = ["All", "Web", "Mobile", "Design", "Analytics"];
@@ -89,6 +86,12 @@ function ProjectsPage() {
       className="min-h-screen bg-[#0F0F0F] text-white projects-root"
       style={{ fontFamily: "'DM Sans', sans-serif" }}
     >
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Projects", path: "/projects" },
+        ])}
+      />
       <CustomCursor />
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&display=swap');
@@ -108,8 +111,26 @@ function ProjectsPage() {
           >
             Home
           </Link>
+          <Link
+            to="/about"
+            className="text-xs uppercase tracking-[0.2em] text-white/70 hover:text-[#CDEA68]"
+          >
+            About
+          </Link>
           <Link to="/projects" className="text-xs uppercase tracking-[0.2em] text-[#CDEA68]">
             Projects
+          </Link>
+          <Link
+            to="/website-development-mumbai"
+            className="text-xs uppercase tracking-[0.2em] text-white/70 hover:text-[#CDEA68]"
+          >
+            Services
+          </Link>
+          <Link
+            to="/blog"
+            className="text-xs uppercase tracking-[0.2em] text-white/70 hover:text-[#CDEA68]"
+          >
+            Blog
           </Link>
         </div>
       </nav>

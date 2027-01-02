@@ -319,12 +319,18 @@ export default function Portfolio() {
         }`}
       >
         <div className="label">©2026</div>
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-7 md:flex">
           <Link
             to="/"
             className="text-xs uppercase tracking-[0.2em] text-white/70 hover:text-[#CDEA68]"
           >
             Home
+          </Link>
+          <Link
+            to="/about"
+            className="text-xs uppercase tracking-[0.2em] text-white/70 hover:text-[#CDEA68]"
+          >
+            About
           </Link>
           <Link
             to="/projects"
@@ -333,11 +339,17 @@ export default function Portfolio() {
             Projects
           </Link>
           <a
-            href="#experience"
+            href="#services"
             className="text-xs uppercase tracking-[0.2em] text-white/70 hover:text-[#CDEA68]"
           >
-            Experience
+            Services
           </a>
+          <Link
+            to="/blog"
+            className="text-xs uppercase tracking-[0.2em] text-white/70 hover:text-[#CDEA68]"
+          >
+            Blog
+          </Link>
           <a
             href="#contact"
             className="text-xs uppercase tracking-[0.2em] text-white/70 hover:text-[#CDEA68]"
@@ -368,16 +380,18 @@ export default function Portfolio() {
         <div className="grain" />
         <div className="grid items-center gap-10 md:grid-cols-12">
           <motion.div style={{ y: heroY }} className="md:col-span-8">
-            <div className="label mb-8">(Full Stack Developer)</div>
-            <div className="space-y-[-1vw]">
+            <div className="label mb-8">Sattva Doshi · Full-Stack & AI Automation Developer · Mumbai</div>
+            <h1
+              className="space-y-[-1vw] font-bold leading-[0.95] tracking-tighter"
+              style={{ fontSize: "clamp(48px, 8vw, 120px)" }}
+            >
               {["BUILDING", "DIGITAL", "FUTURES."].map((line, i) => (
-                <div key={line} className="overflow-hidden">
-                  <motion.h1
+                <span key={line} className="block overflow-hidden">
+                  <motion.span
                     initial={{ y: 200, opacity: 0 }}
                     animate={!loading ? { y: 0, opacity: 1 } : {}}
                     transition={{ duration: 1, delay: 0.2 + i * 0.12, ease: [0.22, 1, 0.36, 1] }}
-                    className={`font-bold leading-[0.95] tracking-tighter ${i === 2 ? "italic text-[#CDEA68]" : "text-white"}`}
-                    style={{ fontSize: "clamp(48px, 8vw, 120px)" }}
+                    className={`block ${i === 2 ? "italic text-[#CDEA68]" : "text-white"}`}
                   >
                     {line}
                     {i === 2 && (
@@ -390,10 +404,15 @@ export default function Portfolio() {
                         *
                       </motion.span>
                     )}
-                  </motion.h1>
-                </div>
+                  </motion.span>
+                </span>
               ))}
-            </div>
+            </h1>
+            <p className="mt-8 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
+              Freelance web developer and AI automation engineer in Mumbai, India—building custom
+              websites, MERN Stack &amp; Next.js applications, mobile apps, and SaaS platforms for
+              clients in India, the USA, UK, and UAE.
+            </p>
           </motion.div>
 
           {/* Right portrait */}
@@ -465,9 +484,9 @@ export default function Portfolio() {
       {/* ABOUT — lime accent panel */}
       <section className="pad bg-[#CDEA68] py-[12vh] text-black">
         <Reveal>
-          <div className="mb-12 text-[11px] font-medium uppercase tracking-[0.2em] text-black/60">
-            (About Me)
-          </div>
+          <h2 className="mb-12 text-[11px] font-medium uppercase tracking-[0.2em] text-black/60">
+            (About Sattva Doshi · Mumbai, India)
+          </h2>
         </Reveal>
         <div className="grid gap-12 md:grid-cols-5">
           <div className="md:col-span-3">
@@ -476,12 +495,11 @@ export default function Portfolio() {
   className="font-light leading-[1.15] tracking-tight"
   style={{ fontSize: "clamp(28px, 3.6vw, 52px)" }}
 >
-  I'm an Information Technology graduate and full-stack web developer with experience building
-  modern web applications, from{" "}
+  I'm Sattva Doshi, a full-stack web developer and AI automation engineer in Mumbai building{" "}
   <span className="italic underline decoration-black/40 underline-offset-4">
-    intuitive user interfaces
+    custom websites, SaaS platforms
   </span>{" "}
-  to scalable backend systems.
+  and intelligent AI agents for startups and businesses worldwide.
 </p>
             </Reveal>
             <Reveal delay={0.2}>
@@ -495,6 +513,12 @@ export default function Portfolio() {
                   className="inline-flex items-center gap-2 rounded-full border border-black bg-black px-6 py-3 text-sm font-medium uppercase tracking-[0.12em] text-[#CDEA68] transition-colors hover:bg-transparent hover:text-black"
                 >
                   View Projects ↗
+                </Link>
+                <Link
+                  to="/about"
+                  className="inline-flex items-center gap-2 rounded-full border border-black/60 bg-transparent px-6 py-3 text-sm font-medium uppercase tracking-[0.12em] text-black transition-colors hover:border-black"
+                >
+                  About Me ↗
                 </Link>
                 <a
                   href="#contact"
@@ -561,7 +585,7 @@ export default function Portfolio() {
               >
                 <img
                   src={p.image}
-                  alt={p.title}
+                  alt={`${p.title} — ${p.category} project by Sattva Doshi`}
                   loading="lazy"
                   decoding="async"
                   className="absolute inset-0 h-full w-full object-cover opacity-70 transition-all duration-600 transform rounded-xl filter brightness-90 saturate-90 group-hover:scale-105 group-hover:opacity-100 group-hover:brightness-110 group-hover:saturate-125"
@@ -645,7 +669,7 @@ export default function Portfolio() {
             >
               <img
                 src={p.image}
-                alt={p.title}
+                alt={`${p.title} — ${p.category} project by Sattva Doshi`}
                 loading="lazy"
                 decoding="async"
                 className="absolute inset-0 h-full w-full object-cover opacity-80 rounded-xl"
@@ -676,6 +700,77 @@ export default function Portfolio() {
                 </div>
               </div>
             </motion.div>
+          ))}
+        </div>
+      </section>
+
+      <div className="hr" />
+
+      {/* SERVICES — internal links to dedicated service pages */}
+      <section id="services" className="pad py-[12vh]">
+        <Reveal>
+          <div className="label mb-6">(Services · Mumbai &amp; Global)</div>
+          <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
+            <h2
+              className="font-bold leading-none tracking-tight"
+              style={{ fontSize: "clamp(36px, 6vw, 80px)" }}
+            >
+              How I <span className="italic text-[#CDEA68]">help teams ship.</span>
+            </h2>
+            <Link to="/blog" className="label hover:text-[#CDEA68]">
+              Read Insights →
+            </Link>
+          </div>
+        </Reveal>
+        <div className="grid gap-px bg-[#2A2A2A] md:grid-cols-2">
+          {[
+            {
+              n: "01",
+              title: "Website Development in Mumbai",
+              desc: "High-converting business websites, landing pages, and custom web applications engineered for speed, SEO, and lead generation.",
+              to: "/website-development-mumbai" as const,
+            },
+            {
+              n: "02",
+              title: "AI Automation & AI Agents",
+              desc: "Custom AI agents, OpenAI/LangChain workflows, and automated operations that save hours of manual work every week.",
+              to: "/ai-automation" as const,
+            },
+            {
+              n: "03",
+              title: "Mobile App Development",
+              desc: "Cross-platform iOS and Android apps built with React Native and Flutter—real-time tracking, payments, and clean UX.",
+              to: "/mobile-app-development" as const,
+            },
+            {
+              n: "04",
+              title: "Full-Stack & SaaS Development",
+              desc: "End-to-end MERN Stack, React.js, Next.js, and Node.js SaaS platforms deployed on AWS with scalable APIs and billing.",
+              to: "/full-stack-development" as const,
+            },
+          ].map((svc, idx) => (
+            <Reveal key={svc.n} delay={idx * 0.06}>
+              <Link
+                to={svc.to}
+                className="group flex h-full flex-col justify-between bg-[#0F0F0F] p-8 transition-colors hover:bg-[#141414]"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="label">/{svc.n}</span>
+                    <span className="text-lg text-white/40 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-[#CDEA68]">
+                      ↗
+                    </span>
+                  </div>
+                  <h3 className="mt-6 text-2xl font-bold tracking-tight group-hover:text-[#CDEA68] md:text-3xl">
+                    {svc.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-white/65">{svc.desc}</p>
+                </div>
+                <div className="mt-8 text-xs uppercase tracking-[0.15em] text-[#CDEA68]">
+                  Explore Service →
+                </div>
+              </Link>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -823,21 +918,33 @@ export default function Portfolio() {
         <div className="grid gap-8 md:grid-cols-3">
           <div>
             <div className="text-2xl font-bold tracking-tight">Sattva DOSHI</div>
-            <div className="label mt-2">Full Stack Developer, Mumbai</div>
+            <div className="label mt-2">Full-Stack &amp; AI Automation Developer · Mumbai, India</div>
           </div>
-          <div className="flex flex-wrap gap-6 md:justify-center">
+          <div className="flex flex-wrap gap-x-6 gap-y-2 md:justify-center">
             <Link to="/" className="text-sm text-white/70 hover:text-[#CDEA68]">
               Home
+            </Link>
+            <Link to="/about" className="text-sm text-white/70 hover:text-[#CDEA68]">
+              About
             </Link>
             <Link to="/projects" className="text-sm text-white/70 hover:text-[#CDEA68]">
               Projects
             </Link>
-            <a href="#experience" className="text-sm text-white/70 hover:text-[#CDEA68]">
-              Experience
-            </a>
-            <a href="#contact" className="text-sm text-white/70 hover:text-[#CDEA68]">
-              Contact
-            </a>
+            <Link to="/website-development-mumbai" className="text-sm text-white/70 hover:text-[#CDEA68]">
+              Web Dev
+            </Link>
+            <Link to="/ai-automation" className="text-sm text-white/70 hover:text-[#CDEA68]">
+              AI Automation
+            </Link>
+            <Link to="/mobile-app-development" className="text-sm text-white/70 hover:text-[#CDEA68]">
+              Mobile Apps
+            </Link>
+            <Link to="/full-stack-development" className="text-sm text-white/70 hover:text-[#CDEA68]">
+              Full-Stack
+            </Link>
+            <Link to="/blog" className="text-sm text-white/70 hover:text-[#CDEA68]">
+              Blog
+            </Link>
           </div>
           <div
             className="flex gap-4 md:justify-end"

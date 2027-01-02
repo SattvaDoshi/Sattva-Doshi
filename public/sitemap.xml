@@ -1,27 +1,87 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://sattvadoshi.vercel.app/</loc>
-    <lastmod>2026-01-14</lastmod>
+    <loc>https://sattvadoshi.dev/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://sattvadoshi.vercel.app/about</loc>
-    <lastmod>2026-01-14</lastmod>
+    <loc>https://sattvadoshi.dev/about</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sattvadoshi.vercel.app/projects</loc>
-    <lastmod>2026-01-14</lastmod>
+    <loc>https://sattvadoshi.dev/projects</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://sattvadoshi.vercel.app/contact</loc>
-    <lastmod>2026-01-14</lastmod>
+    <loc>https://sattvadoshi.dev/website-development-mumbai</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://sattvadoshi.dev/ai-automation</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://sattvadoshi.dev/mobile-app-development</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://sattvadoshi.dev/full-stack-development</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://sattvadoshi.dev/blog</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sattvadoshi.dev/blog/how-much-does-website-development-cost-in-mumbai</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sattvadoshi.dev/blog/why-small-businesses-need-a-professional-website</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sattvadoshi.dev/blog/mern-stack-vs-nextjs-for-business-applications</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sattvadoshi.dev/blog/how-ai-automation-helps-small-businesses</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sattvadoshi.dev/blog/what-are-ai-agents-and-how-can-businesses-use-them</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sattvadoshi.dev/blog/custom-saas-application-development-complete-guide</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>
